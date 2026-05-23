@@ -46,6 +46,13 @@ describe('Home screen', () => {
     expect(router.push).toHaveBeenCalledWith('/words');
   });
 
+  it('navigates to /settings when the gear button is tapped', () => {
+    const router = useRouter() as unknown as { push: jest.Mock };
+    const { getByLabelText } = renderHome();
+    fireEvent.press(getByLabelText('Settings'));
+    expect(router.push).toHaveBeenCalledWith('/settings');
+  });
+
   it('flips strings to German when the toggle is pressed', () => {
     const { getByText, getByLabelText, queryByText } = renderHome();
     fireEvent.press(getByLabelText('Language DE'));

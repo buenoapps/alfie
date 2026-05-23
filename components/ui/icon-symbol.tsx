@@ -12,6 +12,11 @@ const MAPPING = {
   'arrow.left': 'arrow-back',
   'speaker.wave.2.fill': 'volume-up',
   'speaker.slash.fill': 'volume-off',
+  'gearshape.fill': 'settings',
+  'star.fill': 'star',
+  'envelope.fill': 'email',
+  'bubble.left.fill': 'chat-bubble',
+  'info.circle.fill': 'info',
 } satisfies Record<string, ComponentProps<typeof MaterialIcons>['name']>;
 
 type IconSymbolName = keyof typeof MAPPING;

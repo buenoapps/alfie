@@ -38,6 +38,21 @@ jest.mock('expo-symbols', () => ({
   SymbolView: 'SymbolView',
 }));
 
+jest.mock('expo-constants', () => ({
+  __esModule: true,
+  default: {
+    expoConfig: {
+      name: 'Alfie',
+      version: '1.0.0',
+      android: { package: 'com.buenoapps.alfie' },
+      extra: {
+        supportEmail: 'hello@buenoapps.com',
+        appStoreId: '',
+      },
+    },
+  },
+}));
+
 // AsyncStorage in-memory mock used by the language persistence layer.
 jest.mock('@react-native-async-storage/async-storage', () => {
   let store = {};

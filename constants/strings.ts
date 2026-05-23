@@ -22,7 +22,25 @@ export type StringKey =
   | 'playAgain'
   | 'home'
   | 'back'
-  | 'language';
+  | 'language'
+  | 'settings'
+  | 'settingsTitle'
+  | 'sectionPreferences'
+  | 'sectionSupport'
+  | 'sectionAbout'
+  | 'sound'
+  | 'soundOn'
+  | 'soundOff'
+  | 'rateTheApp'
+  | 'rateTheAppSubtitle'
+  | 'sendFeedback'
+  | 'sendFeedbackSubtitle'
+  | 'contact'
+  | 'contactSubtitle'
+  | 'feedbackEmailSubject'
+  | 'contactEmailSubject'
+  | 'version'
+  | 'madeBy';
 
 export const Strings: Record<Language, Record<StringKey, string>> = {
   en: {
@@ -48,6 +66,24 @@ export const Strings: Record<Language, Record<StringKey, string>> = {
     home: 'Home',
     back: 'Back',
     language: 'Language',
+    settings: 'Settings',
+    settingsTitle: 'Settings',
+    sectionPreferences: 'Preferences',
+    sectionSupport: 'Support',
+    sectionAbout: 'About',
+    sound: 'Sound',
+    soundOn: 'On',
+    soundOff: 'Off',
+    rateTheApp: 'Rate the app',
+    rateTheAppSubtitle: 'Leave a review in the store',
+    sendFeedback: 'Send feedback',
+    sendFeedbackSubtitle: 'Tell us how we can improve',
+    contact: 'Contact',
+    contactSubtitle: 'Get in touch with the team',
+    feedbackEmailSubject: 'Alfie feedback',
+    contactEmailSubject: 'Hello from an Alfie user',
+    version: 'Version',
+    madeBy: 'Made with care by Bueno Apps',
   },
   de: {
     greeting: 'Hallo, ich bin Alfie!',
@@ -72,6 +108,24 @@ export const Strings: Record<Language, Record<StringKey, string>> = {
     home: 'Start',
     back: 'Zurück',
     language: 'Sprache',
+    settings: 'Einstellungen',
+    settingsTitle: 'Einstellungen',
+    sectionPreferences: 'Einstellungen',
+    sectionSupport: 'Hilfe',
+    sectionAbout: 'Über',
+    sound: 'Ton',
+    soundOn: 'An',
+    soundOff: 'Aus',
+    rateTheApp: 'App bewerten',
+    rateTheAppSubtitle: 'Im Store eine Bewertung abgeben',
+    sendFeedback: 'Feedback senden',
+    sendFeedbackSubtitle: 'Sag uns, wie wir besser werden können',
+    contact: 'Kontakt',
+    contactSubtitle: 'Schreib dem Team',
+    feedbackEmailSubject: 'Alfie Feedback',
+    contactEmailSubject: 'Hallo vom Alfie-Team',
+    version: 'Version',
+    madeBy: 'Mit Liebe gemacht von Bueno Apps',
   },
 };
 

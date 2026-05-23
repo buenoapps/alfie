@@ -1,11 +1,13 @@
+import * as Haptics from 'expo-haptics';
 import { useRouter } from 'expo-router';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Alfie } from '@/components/alfie';
 import { LanguageToggle } from '@/components/language-toggle';
 import { LevelCard } from '@/components/level-card';
 import { ThemedText } from '@/components/themed-text';
+import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Palette, useTheme } from '@/constants/theme';
 import { useLanguage } from '@/contexts/language';
 
@@ -21,6 +23,19 @@ export default function Home() {
     >
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.topBar}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('settings')}
+            onPress={() => {
+              if (process.env.EXPO_OS === 'ios') {
+                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+              }
+              router.push('/settings');
+            }}
+            style={({ pressed }) => [styles.iconButton, pressed && styles.iconButtonPressed]}
+          >
+            <IconSymbol name="gearshape.fill" size={24} color={Palette.ink} />
+          </Pressable>
           <LanguageToggle />
         </View>
 
@@ -67,8 +82,27 @@ const styles = StyleSheet.create({
   },
   topBar: {
     flexDirection: 'row',
-    justifyContent: 'flex-end',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     paddingTop: 4,
+  },
+  iconButton: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: Palette.white,
+    borderWidth: 2,
+    borderColor: 'rgba(0,0,0,0.06)',
+    shadowColor: Palette.ink,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 2,
+  },
+  iconButtonPressed: {
+    transform: [{ scale: 0.94 }],
   },
   header: {
     alignItems: 'center',

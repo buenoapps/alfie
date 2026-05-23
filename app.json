@@ -50,7 +50,9 @@
       "router": {},
       "eas": {
         "projectId": "8d939d72-ccb6-42f5-ae8e-e50c8e705f1e"
-      }
+      },
+      "supportEmail": "hello@buenoapps.com",
+      "appStoreId": ""
     },
     "owner": "buenoapps"
   }
