@@ -4,7 +4,7 @@ Notes for future agents working in this repo. Read README.md for the user-facing
 
 ## Project
 
-Expo SDK 56 (preview) / React 19.2 / React Native 0.85 / expo-router 6. A two-level learning app for kids: alphabet (A–Z) and short words.
+Expo SDK 56 / React 19.2 / React Native 0.85 / expo-router 6. A two-level learning app for kids: alphabet (A–Z) and short words.
 
 Screens, all under `app/`:
 

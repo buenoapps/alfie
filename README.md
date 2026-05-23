@@ -81,7 +81,7 @@ app.config.js              Wraps app.json — adds web baseUrl from EXPO_BASE_UR
 
 ## Tech notes
 
-- Expo SDK 56 (preview), React 19.2, React Native 0.85, expo-router 6 (file-based routing, typed routes).
+- Expo SDK 56, React 19.2, React Native 0.85, expo-router 6 (file-based routing, typed routes).
 - `react-native-reanimated` drives Alfie's bob/wing flap, the letter and word spring-ins, and the quiz green/red answer effects.
 - `react-native-svg` for the mascot.
 - `@react-native-async-storage/async-storage` for persisted language and mute state.
