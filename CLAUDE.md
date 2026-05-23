@@ -76,11 +76,17 @@ Gotchas:
 ## Things to avoid
 
 - **Don't add a tabs layout back.** The app is intentionally a single Stack with no tab bar.
-- **Don't introduce `react-navigation/bottom-tabs` or modal presentations** for new screens unless asked.
+- **Don't introduce `react-navigation/bottom-tabs` or modal presentations** for new screens unless asked. The `@react-navigation/*` packages were intentionally removed — `expo-router` covers everything we need.
 - **Don't use `expo install` from inside this sandbox** — the network sometimes blocks Expo's compatibility API. Use plain `npm install <pkg>@<version>` and look the right version up in `node_modules/expo/bundledNativeModules.json`.
 - **Don't push directly to `main`** or to a branch other than `claude/alphabet-learning-app-asAU6`.
 - **Don't bypass commit hooks** (`--no-verify`) or skip CI.
 - **Don't add narrative comments** ("// added for X feature", "// used by Y").
+- **Don't strip these "unused" dependencies** — they aren't imported by app code but are required by the build / framework / config:
+  - `expo`, `expo-constants`, `expo-font`, `expo-modules-core` — direct deps of `expo`'s runtime; `expo-modules-core` is also kept hoisted explicitly so `jest-expo`'s preset can resolve it.
+  - `expo-splash-screen` — referenced from `app.json`'s `plugins` array.
+  - `react-native-screens` — peer of `expo-router`.
+  - `react-native-web`, `react-dom` — required by `expo export --platform web`.
+  - `react-native-worklets` — peer of `react-native-reanimated@4`, plus the jest resolver in `package.json` points at `react-native-worklets/jest/resolver.js`.
 
 ## Files I reach for first
 
