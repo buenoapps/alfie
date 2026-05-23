@@ -39,7 +39,7 @@ export default function Home() {
             emoji="🔤"
             title={t('levelLetters')}
             subtitle={t('levelLettersSubtitle')}
-            background="#FFE9A8"
+            background="#FFE08A"
             border={Palette.honey}
             onPress={() => router.push('/alphabet')}
           />
@@ -47,7 +47,7 @@ export default function Home() {
             emoji="📖"
             title={t('levelWords')}
             subtitle={t('levelWordsSubtitle')}
-            background="#FFD6E5"
+            background="#FFC2D9"
             border={Palette.blossom}
             onPress={() => router.push('/words')}
           />

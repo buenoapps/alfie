@@ -7,10 +7,10 @@ export const Palette = {
   honeyDark: '#E0A92A',
   sun: '#FFF4C2',
   cream: '#FFFBEA',
-  sky: '#BEE3F8',
-  blossom: '#FF8FB1',
-  blossomDark: '#E76A93',
-  leaf: '#7FD08F',
+  sky: '#9CD4F8',
+  blossom: '#FF7CAE',
+  blossomDark: '#E55B92',
+  leaf: '#6FCD8C',
   ink: '#3A2E1F',
   inkSoft: '#6B5A3E',
   stripe: '#5A3A1B',
@@ -55,12 +55,14 @@ export function useTheme(): typeof Colors.light {
 }
 
 export const TileColors = [
-  '#FFD86B',
-  '#FFB4A8',
-  '#BEE3F8',
-  '#C4E8C2',
-  '#FFC9DE',
-  '#D7C4F5',
+  '#FFD24A',
+  '#FFA079',
+  '#7EC8F5',
+  '#7DDFA5',
+  '#FFA0CB',
+  '#C49EF2',
+  '#FFAB47',
+  '#74D4D4',
 ];
 
 export function tint(hex: string, scheme: ColorScheme = 'light'): string {
