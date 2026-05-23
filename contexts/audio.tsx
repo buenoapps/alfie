@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { setAudioModeAsync } from 'expo-audio';
 import {
   createContext,
   useCallback,
@@ -27,6 +28,15 @@ function decode(value: unknown): boolean | null {
 
 export function AudioProvider({ children }: { children: ReactNode }) {
   const [enabled, setEnabledState] = useState(true);
+
+  useEffect(() => {
+    // Lets the user's background music keep playing instead of being
+    // interrupted when expo-speech activates the audio session.
+    setAudioModeAsync({
+      playsInSilentMode: false,
+      interruptionMode: 'mixWithOthers',
+    }).catch(() => {});
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
