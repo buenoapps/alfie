@@ -36,7 +36,7 @@ Audio uses `expo-speech` — system text-to-speech, no audio assets, no network.
 | --- | --- |
 | `npm start` | Start the Expo dev server |
 | `npm run ios` / `android` / `web` | Open directly on a simulator / emulator / web |
-| `npm test` | Run the Jest suite (130 tests across 20 suites) |
+| `npm test` | Run the Jest suite (133 tests across 20 suites) |
 | `npm run lint` | `expo lint` |
 
 Type-check with `npx tsc --noEmit`. The CI workflow at `.github/workflows/ci.yml` runs lint, type-check, tests, and a web bundle export on every push to `main` and every pull request targeting `main`. A second workflow, `.github/workflows/deploy-pages.yml`, builds the web bundle with `EXPO_BASE_URL=/<repo>` and deploys it to GitHub Pages on every push to `main`.
@@ -81,7 +81,7 @@ app.config.js              Wraps app.json — adds web baseUrl from EXPO_BASE_UR
 
 ## Tech notes
 
-- Expo SDK 56, React 19.2, React Native 0.85, expo-router 6 (file-based routing, typed routes).
+- Expo SDK 58, React 19.3, React Native 0.88, expo-router 58 (file-based routing, typed routes).
 - `react-native-reanimated` drives Alfie's bob/wing flap, the letter and word spring-ins, and the quiz green/red answer effects.
 - `react-native-svg` for the mascot.
 - `@react-native-async-storage/async-storage` for persisted language and mute state.

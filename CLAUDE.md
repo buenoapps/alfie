@@ -4,7 +4,7 @@ Notes for future agents working in this repo. Read README.md for the user-facing
 
 ## Project
 
-Expo SDK 56 / React 19.2 / React Native 0.85 / expo-router 6. A two-level learning app for kids: alphabet (A–Z) and short words.
+Expo SDK 58 / React 19.3 / React Native 0.88 / expo-router 58. A two-level learning app for kids: alphabet (A–Z) and short words.
 
 Screens, all under `app/`:
 
@@ -20,13 +20,13 @@ Screens, all under `app/`:
 
 ```bash
 npm start                    # Expo dev server
-npm test                     # Jest (130 tests / 20 suites)
+npm test                     # Jest (133 tests / 20 suites)
 npm run lint                 # expo lint
 npx tsc --noEmit             # type-check
 npx expo export --platform web --output-dir dist   # build sanity check
 ```
 
-CI mirrors these in `.github/workflows/ci.yml` (Node 20, runs on push to `main` and PRs targeting `main`). If you change one of these commands, update both `package.json` scripts and the workflow.
+CI mirrors these in `.github/workflows/ci.yml` (Node 24, runs on push to `main` and PRs targeting `main`). If you change one of these commands, update both `package.json` scripts and the workflow.
 
 `.github/workflows/deploy-pages.yml` builds the web bundle with `EXPO_BASE_URL=/${{ github.event.repository.name }}` (from `actions/configure-pages` `base_path` output) and publishes it to GitHub Pages on every push to `main`. The base-url override lives in `app.config.js`, which is a no-op passthrough when `EXPO_BASE_URL` is unset — so local dev and EAS builds are untouched. Don't bake the baseUrl into `app.json` directly; that would break `expo start`.
 
@@ -64,13 +64,14 @@ Jest + jest-expo + `@testing-library/react-native`. Setup file is `jest.setup.js
 - `@react-native-async-storage/async-storage` (in-memory)
 - Reanimated (via the package's built-in `mock`)
 
-The jest config in `package.json` sets `"resolver": "react-native-worklets/jest/resolver.js"` — Reanimated 4 depends on `react-native-worklets`, and that resolver strips `.native` extensions so the worklets module doesn't try to initialize its native part under jest. Don't remove it.
+The jest config in `package.json` sets `"resolver": "react-native-reanimated/jest/resolver.js"` — it wraps `react-native-worklets/jest/resolver.js` and strips `.native` extensions from worklets and Reanimated's web-only initializers so neither tries to initialize its native part under jest. Don't remove it.
+
+Tests use `@testing-library/react-native` v14 (on `test-renderer`, not `react-test-renderer`): `render`, `renderHook`, `fireEvent` and `act` are async and must be awaited. Since awaited renders let AsyncStorage hydration finish, every suite that renders `LanguageProvider` / `AudioProvider` must `AsyncStorage.clear()` in `beforeEach` or state leaks between tests.
 
 Gotchas:
 
 - `react-native-svg` text content (e.g. the letter on Alfie's block) is **not** reachable via `getByText` — assert against the JSON dump (`JSON.stringify(tree.toJSON())`) instead.
 - The quiz uses `shuffle()` (Fisher-Yates). Tests stub `Math.random` to `0.9999` so the shuffle becomes a no-op — that puts the answer at index 0 of `options` and lets the first N items of the source list be the question order. Both `quiz.tsx` and `word-quiz.tsx` rely on this; if you change the shuffle, fix both.
-- Some tests intentionally don't `await` the AsyncStorage hydration in `LanguageProvider` / `AudioProvider`; React 19 prints an `act()` warning. It's benign — don't refactor every test to silence it.
 - Async hydration of `AudioProvider` is **after** the screen's mount-speak effect. To assert mute behavior in tests, write the storage value first, render, then `await waitFor(() => getByLabelText('Unmute audio'))` before `mockClear()`-ing `Speech.speak` and triggering the action you actually want to verify (see `app/__tests__/word.test.tsx`).
 
 ## Things to avoid
@@ -85,7 +86,7 @@ Gotchas:
   - `expo-splash-screen` — referenced from `app.json`'s `plugins` array.
   - `react-native-screens` — peer of `expo-router`.
   - `react-native-web`, `react-dom` — required by `expo export --platform web`.
-  - `react-native-worklets` — peer of `react-native-reanimated@4`, plus the jest resolver in `package.json` points at `react-native-worklets/jest/resolver.js`.
+  - `react-native-worklets` — peer of `react-native-reanimated@4`, plus Reanimated's jest resolver (configured in `package.json`) delegates to `react-native-worklets/jest/resolver.js`.
 
 ## Files I reach for first
 

@@ -39,16 +39,16 @@ describe('Letter detail screen', () => {
     mockedParams.mockReturnValue({ id: 'B' });
   });
 
-  it('renders the requested letter and its English example word', () => {
-    const { getByText } = render(<Wrapped />);
+  it('renders the requested letter and its English example word', async () => {
+    const { getByText } = await render(<Wrapped />);
     expect(getByText('B')).toBeTruthy();
     expect(getByText('b')).toBeTruthy();
     expect(getByText('Bee')).toBeTruthy();
     expect(getByText('🐝')).toBeTruthy();
   });
 
-  it('speaks the word first on mount (emoji before letter)', () => {
-    render(<Wrapped />);
+  it('speaks the word first on mount (emoji before letter)', async () => {
+    await render(<Wrapped />);
     expect(speak).toHaveBeenCalledWith(
       'Bee',
       expect.objectContaining({ language: 'en-US' })
@@ -56,75 +56,75 @@ describe('Letter detail screen', () => {
     expect(speak.mock.calls[0][0]).toBe('Bee');
   });
 
-  it('replays the word when the emoji + word row is tapped', () => {
-    const { getByLabelText } = render(<Wrapped />);
+  it('replays the word when the emoji + word row is tapped', async () => {
+    const { getByLabelText } = await render(<Wrapped />);
     speak.mockClear();
-    fireEvent.press(getByLabelText('Hear the word'));
+    await fireEvent.press(getByLabelText('Hear the word'));
     expect(speak).toHaveBeenCalledWith(
       'Bee',
       expect.objectContaining({ language: 'en-US' })
     );
   });
 
-  it('replaces the page content with the next letter (no navigation)', () => {
+  it('replaces the page content with the next letter (no navigation)', async () => {
     const router = useRouter() as unknown as { replace: jest.Mock };
-    const { getByLabelText, getByText, queryByText } = render(<Wrapped />);
-    fireEvent.press(getByLabelText('Next letter C'));
+    const { getByLabelText, getByText, queryByText } = await render(<Wrapped />);
+    await fireEvent.press(getByLabelText('Next letter C'));
     expect(router.replace).not.toHaveBeenCalled();
     expect(getByText('C')).toBeTruthy();
     expect(getByText('Cat')).toBeTruthy();
     expect(queryByText('Bee')).toBeNull();
   });
 
-  it('replaces the page content with the previous letter (no navigation)', () => {
+  it('replaces the page content with the previous letter (no navigation)', async () => {
     const router = useRouter() as unknown as { replace: jest.Mock };
-    const { getByLabelText, getByText, queryByText } = render(<Wrapped />);
-    fireEvent.press(getByLabelText('Previous letter A'));
+    const { getByLabelText, getByText, queryByText } = await render(<Wrapped />);
+    await fireEvent.press(getByLabelText('Previous letter A'));
     expect(router.replace).not.toHaveBeenCalled();
     expect(getByText('A')).toBeTruthy();
     expect(getByText('Apple')).toBeTruthy();
     expect(queryByText('Bee')).toBeNull();
   });
 
-  it('disables the previous arrow on A', () => {
+  it('disables the previous arrow on A', async () => {
     mockedParams.mockReturnValue({ id: 'A' });
-    const { getByLabelText, getByText } = render(<Wrapped />);
-    fireEvent.press(getByLabelText('No previous letter'));
+    const { getByLabelText, getByText } = await render(<Wrapped />);
+    await fireEvent.press(getByLabelText('No previous letter'));
     expect(getByText('Apple')).toBeTruthy();
   });
 
-  it('disables the next arrow on Z', () => {
+  it('disables the next arrow on Z', async () => {
     mockedParams.mockReturnValue({ id: 'Z' });
-    const { getByLabelText, getByText } = render(<Wrapped />);
-    fireEvent.press(getByLabelText('No next letter'));
+    const { getByLabelText, getByText } = await render(<Wrapped />);
+    await fireEvent.press(getByLabelText('No next letter'));
     expect(getByText('Zebra')).toBeTruthy();
   });
 
-  it('returns home when the home button is pressed', () => {
+  it('returns home when the home button is pressed', async () => {
     const router = useRouter() as unknown as { back: jest.Mock };
-    const { getByLabelText } = render(<Wrapped />);
-    fireEvent.press(getByLabelText('Back'));
+    const { getByLabelText } = await render(<Wrapped />);
+    await fireEvent.press(getByLabelText('Back'));
     expect(router.back).toHaveBeenCalled();
   });
 
-  it('toggles audio off when the speaker button is pressed', () => {
-    const { getByLabelText } = render(<Wrapped />);
+  it('toggles audio off when the speaker button is pressed', async () => {
+    const { getByLabelText } = await render(<Wrapped />);
     speak.mockClear();
     // Speaker starts unmuted; pressing it mutes.
-    fireEvent.press(getByLabelText('Mute audio'));
+    await fireEvent.press(getByLabelText('Mute audio'));
     // Tapping the emoji row no longer speaks.
-    fireEvent.press(getByLabelText('Hear the word'));
+    await fireEvent.press(getByLabelText('Hear the word'));
     expect(speak).not.toHaveBeenCalled();
     // Speaker now reports its muted state.
     expect(getByLabelText('Unmute audio')).toBeTruthy();
   });
 
-  it('un-mutes when the muted speaker button is pressed again', () => {
-    const { getByLabelText } = render(<Wrapped />);
-    fireEvent.press(getByLabelText('Mute audio'));
-    fireEvent.press(getByLabelText('Unmute audio'));
+  it('un-mutes when the muted speaker button is pressed again', async () => {
+    const { getByLabelText } = await render(<Wrapped />);
+    await fireEvent.press(getByLabelText('Mute audio'));
+    await fireEvent.press(getByLabelText('Unmute audio'));
     speak.mockClear();
-    fireEvent.press(getByLabelText('Hear the word'));
+    await fireEvent.press(getByLabelText('Hear the word'));
     expect(speak).toHaveBeenCalledWith(
       'Bee',
       expect.objectContaining({ language: 'en-US' })

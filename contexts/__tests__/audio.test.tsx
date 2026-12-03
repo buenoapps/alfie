@@ -15,62 +15,62 @@ describe('AudioProvider / useAudio', () => {
     (AsyncStorage.getItem as jest.Mock).mockClear();
   });
 
-  it('defaults to enabled', () => {
-    const { result } = renderHook(() => useAudio(), { wrapper });
+  it('defaults to enabled', async () => {
+    const { result } = await renderHook(() => useAudio(), { wrapper });
     expect(result.current.enabled).toBe(true);
   });
 
-  it('flips when setEnabled is called', () => {
-    const { result } = renderHook(() => useAudio(), { wrapper });
-    act(() => result.current.setEnabled(false));
+  it('flips when setEnabled is called', async () => {
+    const { result } = await renderHook(() => useAudio(), { wrapper });
+    await act(() => result.current.setEnabled(false));
     expect(result.current.enabled).toBe(false);
   });
 
-  it('round-trips via toggle', () => {
-    const { result } = renderHook(() => useAudio(), { wrapper });
-    act(() => result.current.toggle());
+  it('round-trips via toggle', async () => {
+    const { result } = await renderHook(() => useAudio(), { wrapper });
+    await act(() => result.current.toggle());
     expect(result.current.enabled).toBe(false);
-    act(() => result.current.toggle());
+    await act(() => result.current.toggle());
     expect(result.current.enabled).toBe(true);
   });
 
-  it('persists changes to AsyncStorage', () => {
-    const { result } = renderHook(() => useAudio(), { wrapper });
-    act(() => result.current.setEnabled(false));
+  it('persists changes to AsyncStorage', async () => {
+    const { result } = await renderHook(() => useAudio(), { wrapper });
+    await act(() => result.current.setEnabled(false));
     expect(AsyncStorage.setItem).toHaveBeenCalledWith('alfie:audio-enabled', '0');
-    act(() => result.current.setEnabled(true));
+    await act(() => result.current.setEnabled(true));
     expect(AsyncStorage.setItem).toHaveBeenLastCalledWith('alfie:audio-enabled', '1');
   });
 
   it('hydrates a stored "0" value on mount', async () => {
     await AsyncStorage.setItem('alfie:audio-enabled', '0');
-    const { result } = renderHook(() => useAudio(), { wrapper });
+    const { result } = await renderHook(() => useAudio(), { wrapper });
     await waitFor(() => expect(result.current.enabled).toBe(false));
   });
 
   it('ignores unrecognized stored values', async () => {
     await AsyncStorage.setItem('alfie:audio-enabled', 'maybe');
-    const { result } = renderHook(() => useAudio(), { wrapper });
+    const { result } = await renderHook(() => useAudio(), { wrapper });
     await waitFor(() => expect(AsyncStorage.getItem).toHaveBeenCalled());
     expect(result.current.enabled).toBe(true);
   });
 
-  it('throws when used outside the provider', () => {
+  it('throws when used outside the provider', async () => {
     const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
     function Bare() {
       useAudio();
       return null;
     }
-    expect(() => render(<Bare />)).toThrow(/AudioProvider/);
+    await expect(render(<Bare />)).rejects.toThrow(/AudioProvider/);
     consoleError.mockRestore();
   });
 
-  it('renders consumer state', () => {
+  it('renders consumer state', async () => {
     function Probe() {
       const { enabled } = useAudio();
       return <Text testID="audio">{enabled ? 'on' : 'off'}</Text>;
     }
-    const { getByTestId } = render(
+    const { getByTestId } = await render(
       <AudioProvider>
         <Probe />
       </AudioProvider>

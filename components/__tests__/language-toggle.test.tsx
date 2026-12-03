@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { fireEvent, render } from '@testing-library/react-native';
 import { Text } from 'react-native';
 
@@ -19,27 +20,31 @@ function renderToggle() {
 }
 
 describe('LanguageToggle', () => {
-  it('renders both EN and DE buttons', () => {
-    const { getByLabelText } = renderToggle();
+  beforeEach(async () => {
+    await AsyncStorage.clear();
+  });
+
+  it('renders both EN and DE buttons', async () => {
+    const { getByLabelText } = await renderToggle();
     expect(getByLabelText('Language EN')).toBeTruthy();
     expect(getByLabelText('Language DE')).toBeTruthy();
   });
 
-  it('switches the language when DE is pressed', () => {
-    const { getByLabelText, getByTestId } = renderToggle();
+  it('switches the language when DE is pressed', async () => {
+    const { getByLabelText, getByTestId } = await renderToggle();
     expect(getByTestId('lang').props.children).toBe('en');
-    fireEvent.press(getByLabelText('Language DE'));
+    await fireEvent.press(getByLabelText('Language DE'));
     expect(getByTestId('lang').props.children).toBe('de');
   });
 
-  it('marks the active language as selected via accessibility state', () => {
-    const { getByLabelText } = renderToggle();
+  it('marks the active language as selected via accessibility state', async () => {
+    const { getByLabelText } = await renderToggle();
     const en = getByLabelText('Language EN');
     const de = getByLabelText('Language DE');
     expect(en.props.accessibilityState).toEqual(expect.objectContaining({ selected: true }));
     expect(de.props.accessibilityState).toEqual(expect.objectContaining({ selected: false }));
 
-    fireEvent.press(de);
+    await fireEvent.press(de);
     expect(getByLabelText('Language DE').props.accessibilityState).toEqual(
       expect.objectContaining({ selected: true })
     );
@@ -48,9 +53,9 @@ describe('LanguageToggle', () => {
     );
   });
 
-  it('is a no-op when tapping the already-active language', () => {
-    const { getByLabelText, getByTestId } = renderToggle();
-    fireEvent.press(getByLabelText('Language EN'));
+  it('is a no-op when tapping the already-active language', async () => {
+    const { getByLabelText, getByTestId } = await renderToggle();
+    await fireEvent.press(getByLabelText('Language EN'));
     expect(getByTestId('lang').props.children).toBe('en');
   });
 });

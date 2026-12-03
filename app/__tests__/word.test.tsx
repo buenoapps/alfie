@@ -38,66 +38,66 @@ describe('Word detail screen', () => {
     mockedParams.mockReturnValue({ id: 'sun' });
   });
 
-  it('renders the requested word and emoji', () => {
-    const { getByText } = render(<Wrapped />);
+  it('renders the requested word and emoji', async () => {
+    const { getByText } = await render(<Wrapped />);
     expect(getByText('Sun')).toBeTruthy();
     expect(getByText('☀️')).toBeTruthy();
   });
 
-  it('speaks the word on mount in the active language', () => {
-    render(<Wrapped />);
+  it('speaks the word on mount in the active language', async () => {
+    await render(<Wrapped />);
     expect(speak).toHaveBeenCalledWith(
       'Sun',
       expect.objectContaining({ language: 'en-US' })
     );
   });
 
-  it('replays the word when the card is tapped', () => {
-    const { getByLabelText } = render(<Wrapped />);
+  it('replays the word when the card is tapped', async () => {
+    const { getByLabelText } = await render(<Wrapped />);
     speak.mockClear();
-    fireEvent.press(getByLabelText('Hear the word'));
+    await fireEvent.press(getByLabelText('Hear the word'));
     expect(speak).toHaveBeenCalledWith(
       'Sun',
       expect.objectContaining({ language: 'en-US' })
     );
   });
 
-  it('replaces the page content with the next word in place', () => {
+  it('replaces the page content with the next word in place', async () => {
     mockedParams.mockReturnValue({ id: 'mum' });
-    const { getByLabelText, getByText, queryByText } = render(<Wrapped />);
-    fireEvent.press(getByLabelText('Next word Dad'));
+    const { getByLabelText, getByText, queryByText } = await render(<Wrapped />);
+    await fireEvent.press(getByLabelText('Next word Dad'));
     expect(getByText('Dad')).toBeTruthy();
     expect(queryByText('Mum')).toBeNull();
   });
 
-  it('replaces the page content with the previous word in place', () => {
+  it('replaces the page content with the previous word in place', async () => {
     mockedParams.mockReturnValue({ id: 'dad' });
-    const { getByLabelText, getByText, queryByText } = render(<Wrapped />);
-    fireEvent.press(getByLabelText('Previous word Mum'));
+    const { getByLabelText, getByText, queryByText } = await render(<Wrapped />);
+    await fireEvent.press(getByLabelText('Previous word Mum'));
     expect(getByText('Mum')).toBeTruthy();
     expect(queryByText('Dad')).toBeNull();
   });
 
-  it('returns home when the home button is pressed', () => {
+  it('returns home when the home button is pressed', async () => {
     const router = useRouter() as unknown as { back: jest.Mock };
-    const { getByLabelText } = render(<Wrapped />);
-    fireEvent.press(getByLabelText('Back'));
+    const { getByLabelText } = await render(<Wrapped />);
+    await fireEvent.press(getByLabelText('Back'));
     expect(router.back).toHaveBeenCalled();
   });
 
-  it('renders the German word when the language is DE', () => {
+  it('renders the German word when the language is DE', async () => {
     mockedParams.mockReturnValue({ id: 'mama' });
-    const { getByText } = render(<Wrapped initialLang="de" />);
+    const { getByText } = await render(<Wrapped initialLang="de" />);
     expect(getByText('Mama')).toBeTruthy();
   });
 
   it('does not speak on card tap when audio is muted', async () => {
     await AsyncStorage.setItem('alfie:audio-enabled', '0');
-    const { getByLabelText } = render(<Wrapped />);
+    const { getByLabelText } = await render(<Wrapped />);
     // Wait for the async AudioProvider hydration to land.
     await waitFor(() => expect(getByLabelText('Unmute audio')).toBeTruthy());
     speak.mockClear();
-    fireEvent.press(getByLabelText('Hear the word'));
+    await fireEvent.press(getByLabelText('Hear the word'));
     expect(speak).not.toHaveBeenCalled();
   });
 });
