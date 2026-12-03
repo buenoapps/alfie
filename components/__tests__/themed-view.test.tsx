@@ -1,11 +1,11 @@
 import { render } from '@testing-library/react-native';
-import { Text, View } from 'react-native';
+import { Text } from 'react-native';
 
 import { ThemedView } from '@/components/themed-view';
 
 describe('ThemedView', () => {
-  it('renders its children', () => {
-    const { getByText } = render(
+  it('renders its children', async () => {
+    const { getByText } = await render(
       <ThemedView>
         <Text>inside</Text>
       </ThemedView>
@@ -13,14 +13,14 @@ describe('ThemedView', () => {
     expect(getByText('inside')).toBeTruthy();
   });
 
-  it('forwards lightColor as the resolved background color', () => {
-    const tree = render(
+  it('forwards lightColor as the resolved background color', async () => {
+    const tree = await render(
       <ThemedView lightColor="#ABCDEF">
         <Text>x</Text>
       </ThemedView>
     );
-    const root = tree.UNSAFE_getByType(View);
-    const flat = flatten(root.props.style);
+    const { root } = tree;
+    const flat = flatten(root?.props.style);
     expect(flat.backgroundColor).toBe('#ABCDEF');
   });
 });

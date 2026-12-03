@@ -13,47 +13,47 @@ function renderAlphabet() {
 }
 
 describe('Alphabet screen', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     const router = useRouter() as unknown as { push: jest.Mock; back: jest.Mock };
     router.push.mockClear();
     router.back.mockClear();
   });
 
-  it('renders the localized subtitle', () => {
-    const { getByText } = renderAlphabet();
+  it('renders the localized subtitle', async () => {
+    const { getByText } = await renderAlphabet();
     expect(getByText('Tap a letter to learn it')).toBeTruthy();
   });
 
-  it('renders the level title in the top bar', () => {
-    const { getByText } = renderAlphabet();
+  it('renders the level title in the top bar', async () => {
+    const { getByText } = await renderAlphabet();
     expect(getByText('Letters')).toBeTruthy();
   });
 
-  it('renders a tile for every letter A–Z', () => {
-    const { getByLabelText } = renderAlphabet();
+  it('renders a tile for every letter A–Z', async () => {
+    const { getByLabelText } = await renderAlphabet();
     for (const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
       expect(getByLabelText(`Letter ${letter}`)).toBeTruthy();
     }
   });
 
-  it('navigates to /letter/<id> when a tile is tapped', () => {
+  it('navigates to /letter/<id> when a tile is tapped', async () => {
     const router = useRouter() as unknown as { push: jest.Mock };
-    const { getByLabelText } = renderAlphabet();
-    fireEvent.press(getByLabelText('Letter B'));
+    const { getByLabelText } = await renderAlphabet();
+    await fireEvent.press(getByLabelText('Letter B'));
     expect(router.push).toHaveBeenCalledWith('/letter/B');
   });
 
-  it('navigates to the letter quiz when Play is tapped', () => {
+  it('navigates to the letter quiz when Play is tapped', async () => {
     const router = useRouter() as unknown as { push: jest.Mock };
-    const { getByLabelText } = renderAlphabet();
-    fireEvent.press(getByLabelText('Play letter game'));
+    const { getByLabelText } = await renderAlphabet();
+    await fireEvent.press(getByLabelText('Play letter game'));
     expect(router.push).toHaveBeenCalledWith('/quiz');
   });
 
-  it('calls router.back when the home button is pressed', () => {
+  it('calls router.back when the home button is pressed', async () => {
     const router = useRouter() as unknown as { back: jest.Mock };
-    const { getByLabelText } = renderAlphabet();
-    fireEvent.press(getByLabelText('Back'));
+    const { getByLabelText } = await renderAlphabet();
+    await fireEvent.press(getByLabelText('Back'));
     expect(router.back).toHaveBeenCalled();
   });
 });
